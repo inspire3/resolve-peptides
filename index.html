@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolve Peptides by Inspire3 - Advanced Peptide Science for Health Optimization</title>
+    <meta name="description" content="Resolve Peptides: Science-backed peptide formulations for recovery, performance, and longevity. Trusted by Inspire3.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-blue: #0066CC;
+            --teal: #00BCD4;
+            --dark-blue: #004499;
+            --light-blue: #E8F1FF;
+            --light-teal: #E0F7FA;
+            --neutral-gray: #f5f5f5;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --gold-accent: #FFD700;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--text-dark);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section.alternate {
+            background: var(--neutral-gray);
+        }
+
+        /* Header/Navigation */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(0, 188, 212, 0.05));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.1), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.1), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--light-blue), var(--light-teal));
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--teal);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 1rem;
+        }
+
+        .section-heading p {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Card Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 102, 204, 0.15);
+            border-color: var(--teal);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--teal);
+            transition: all 0.3s ease;
+        }
+
+        .benefit:hover {
+            box-shadow: 0 8px 30px rgba(0, 188, 212, 0.2);
+        }
+
+        .benefit h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-teal));
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 2px solid var(--teal);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 102, 204, 0.2);
+        }
+
+        .product-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .product-card .price {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin: 1.5rem 0;
+        }
+
+        /* How It Works */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .timeline-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .timeline-dot {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 102, 204, 0.3);
+        }
+
+        .timeline-content {
+            padding: 2rem;
+            background: var(--neutral-gray);
+            border-radius: 12px;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .testimonial-stars {
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .testimonial-author-title {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 102, 204, 0.2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .price-period {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--teal);
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--light-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-teal));
+        }
+
+        .faq-question h4 {
+            margin: 0;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0;
+        }
+
+        /* Trust Signals */
+        .trust-signals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-signal {
+            padding: 1.5rem;
+        }
+
+        .trust-signal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .trust-signal h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            margin-top: 4rem;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .cta-section .btn:hover {
+            background: var(--neutral-gray);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            h3 { font-size: 1.25rem; }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .section { padding: 40px 0; }
+            .hero { min-height: auto; padding: 60px 0; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+
+            .hero h1 { font-size: 1.75rem; }
+            .hero p { font-size: 0.95rem; }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn { width: 100%; }
+
+            .section { padding: 30px 0; }
+            
+            .card-grid, .benefits-grid, .product-showcase,
+            .testimonials-grid, .pricing-grid, .trust-signals {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Resolve</div>
+                <ul class="nav-links">
+                    <li><a href="#what">What</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#cta" class="btn btn-primary">Shop Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Powered by Inspire3</div>
+                <h1>Unlock Your Body's Potential</h1>
+                <p>Advanced peptide science for recovery, performance, and longevity. Scientifically formulated. Clinically tested. Trust the difference.</p>
+                <div class="hero-cta">
+                    <a href="#products" class="btn btn-primary">Explore Products</a>
+                    <a href="#what" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Are Resolve Peptides -->
+    <section class="section" id="what">
+        <div class="container">
+            <div class="section-heading">
+                <h2>What Are Resolve Peptides?</h2>
+                <p>Peptides are short chains of amino acids that regulate critical biological processes in your body. Our Resolve formulations are scientifically engineered to optimize specific health pathways.</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--light-blue); border-radius: 12px; border-left: 4px solid var(--teal);">
+                <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">The Science Behind Resolve</h3>
+                <p style="color: var(--text-dark); margin-bottom: 1rem;">Each Resolve peptide formulation targets specific receptors and pathways in your body, promoting:</p>
+                <ul style="list-style: none; color: var(--text-dark);">
+                    <li style="padding: 0.5rem 0;">✓ Tissue repair and regeneration</li>
+                    <li style="padding: 0.5rem 0;">✓ Muscle development and strength</li>
+                    <li style="padding: 0.5rem 0;">✓ Improved circulation and oxygen delivery</li>
+                    <li style="padding: 0.5rem 0;">✓ Enhanced recovery and resilience</li>
+                    <li style="padding: 0.5rem 0;">✓ Optimized metabolic function</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section alternate" id="benefits">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Resolve Peptides Benefits</h2>
+                <p>Experience the transformative power of advanced peptide science</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <h4>🏋️ Enhanced Recovery</h4>
+                    <p>Accelerate muscle recovery and reduce inflammation after intense training. Get back to peak performance faster.</p>
+                </div>
+                <div class="benefit">
+                    <h4>⚡ Performance Boost</h4>
+                    <p>Optimize endurance, strength, and power output. Experience measurable improvements in athletic capability.</p>
+                </div>
+                <div class="benefit">
+                    <h4>🧬 Cellular Longevity</h4>
+                    <p>Support cellular repair and maintenance. Promote healthspan and long-term wellness from the inside out.</p>
+                </div>
+                <div class="benefit">
+                    <h4>💪 Muscle Growth</h4>
+                    <p>Stimulate lean muscle development and strength gains. Build the physique you're working toward.</p>
+                </div>
+                <div class="benefit">
+                    <h4>🛡️ Immune Support</h4>
+                    <p>Strengthen your natural defense systems. Support overall resilience and seasonal wellness.</p>
+                </div>
+                <div class="benefit">
+                    <h4>😴 Rest & Restoration</h4>
+                    <p>Enhance sleep quality and promote deep restoration. Wake up refreshed and ready to perform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Lineup -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Product Lineup</h2>
+                <p>Each formula is precision-engineered for specific wellness goals</p>
+            </div>
+            <div class="product-showcase">
+                <div class="product-card">
+                    <h3>Recovery Pro</h3>
+                    <p>Accelerated tissue repair and inflammation management</p>
+                    <div class="price">$89</div>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                </div>
+                <div class="product-card">
+                    <h3>Performance Max</h3>
+                    <p>Enhanced strength, endurance, and athletic capacity</p>
+                    <div class="price">$99</div>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                </div>
+                <div class="product-card">
+                    <h3>Longevity Complex</h3>
+                    <p>Cellular optimization for lasting health and vitality</p>
+                    <div class="price">$109</div>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Inspire3 + Resolve -->
+    <section class="section alternate">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Why Inspire3 + Resolve Peptides</h2>
+                <p>A partnership built on science, quality, and your wellness</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🔬</div>
+                    <h3>Clinical Research</h3>
+                    <p>Formulations backed by peer-reviewed studies and clinical validation. Every ingredient tested for safety and efficacy.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Premium Quality</h3>
+                    <p>GMP-certified manufacturing. Third-party tested. Pharmaceutical-grade purity. No shortcuts.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Trusted Brand</h3>
+                    <p>Inspire3 brings 15+ years of digital wellness expertise. We stand behind every product with integrity and transparency.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Transparent Sourcing</h3>
+                    <p>Full supply chain visibility. We know exactly where every ingredient comes from and how it's processed.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Expert Support</h3>
+                    <p>Access to our wellness team. Personalized guidance on protocols, stacking, and optimization for your goals.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3>Satisfaction Guarantee</h3>
+                    <p>60-day money-back guarantee. If Resolve doesn't work for you, we'll refund every penny. No questions asked.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how">
+        <div class="container">
+            <div class="section-heading">
+                <h2>How Resolve Peptides Work</h2>
+                <p>Understanding the science of optimization</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Absorption</h4>
+                        <p>Resolve peptides are designed for rapid bioavailability. Our formulation ensures maximum absorption and cellular uptake for faster results.</p>
+                    </div>
+                    <div class="timeline-dot">1</div>
+                    <div></div>
+                </div>
+                <div class="timeline-item">
+                    <div></div>
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h4>Receptor Binding</h4>
+                        <p>Peptides bind to specific receptors on cells, triggering signaling pathways that activate your body's natural repair and optimization mechanisms.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Cellular Response</h4>
+                        <p>Your cells respond by increasing protein synthesis, enhancing recovery, and optimizing metabolic function across multiple systems.</p>
+                    </div>
+                    <div class="timeline-dot">3</div>
+                    <div></div>
+                </div>
+                <div class="timeline-item">
+                    <div></div>
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h4>Measurable Results</h4>
+                        <p>Within 2-4 weeks, you'll notice improved recovery, performance gains, and enhanced overall wellness. Results compound with consistent use.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section alternate" id="testimonials">
+        <div class="container">
+            <div class="section-heading">
+                <h2>What Our Customers Say</h2>
+                <p>Real results from real people</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I've noticed a dramatic improvement in my recovery time. What used to take 3 days now takes 1. This is a game-changer for my training routine."</p>
+                    <div class="testimonial-author">Alex M.</div>
+                    <div class="testimonial-author-title">Fitness Enthusiast</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"At 45, I was skeptical. But within 3 weeks I had more energy and felt stronger than I had in years. The science really works."</p>
+                    <div class="testimonial-author">Sarah K.</div>
+                    <div class="testimonial-author-title">Wellness Coach</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The quality and transparency are unmatched. I trust Inspire3 to put my health first. Resolve Peptides are now a core part of my protocol."</p>
+                    <div class="testimonial-author">Marcus T.</div>
+                    <div class="testimonial-author-title">Performance Athlete</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that fits your wellness journey</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$89</div>
+                    <div class="price-period">per month</div>
+                    <p style="margin-bottom: 1.5rem;">Perfect for trying Resolve</p>
+                    <ul class="pricing-features">
+                        <li>1 Peptide Formula</li>
+                        <li>30-Day Supply</li>
+                        <li>Email Support</li>
+                        <li>Wellness Guide</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Pro Stack</h3>
+                    <div class="price">$199</div>
+                    <div class="price-period">per month</div>
+                    <p style="margin-bottom: 1.5rem;">Optimized for results</p>
+                    <ul class="pricing-features">
+                        <li>2 Complementary Formulas</li>
+                        <li>60-Day Supply</li>
+                        <li>Priority Support</li>
+                        <li>Protocol Guidance</li>
+                        <li>Progress Tracking</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Start Pro Stack</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Ultimate</h3>
+                    <div class="price">$349</div>
+                    <div class="price-period">per month</div>
+                    <p style="margin-bottom: 1.5rem;">Maximum optimization</p>
+                    <ul class="pricing-features">
+                        <li>All 3 Formulas</li>
+                        <li>90-Day Supply</li>
+                        <li>1-on-1 Coaching</li>
+                        <li>Quarterly Assessments</li>
+                        <li>VIP Concierge</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Become VIP</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: var(--text-light);">All plans include 60-day money-back guarantee. Cancel anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alternate" id="faq">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about Resolve Peptides</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Are peptides safe?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. Resolve peptides are pharmaceutical-grade, third-party tested, and manufactured in GMP-certified facilities. They've undergone rigorous safety testing and have been used in clinical research for years. We provide full transparency on every ingredient and its safety profile.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How long before I see results?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most users report noticing improvements in recovery and energy within 2-4 weeks. However, cellular changes continue to accumulate over 8-12 weeks. The longer you use Resolve peptides, the more pronounced the benefits become. Consistency is key.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do peptides have side effects?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Resolve peptides are generally well-tolerated with minimal side effects for most people. Some users experience mild initial fatigue as their body adjusts (called "honeymoon phase"). Always start at recommended doses and consult with healthcare providers if you have specific health conditions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can I stack multiple formulas?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Our peptides are designed to work synergistically. In fact, stacking Recovery Pro with Performance Max is our most popular protocol. Our Pro Stack plan includes 2 complementary formulas with recommended stacking guidance.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How do I use Resolve Peptides?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Usage varies by formula, but most Resolve peptides are taken daily via subcutaneous injection or nasal application. Each product comes with detailed instructions and dosing protocols. Our wellness team is available to guide you through the process and optimize your protocol for your specific goals.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What if I'm not satisfied?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're confident in Resolve Peptides, which is why we offer a 60-day money-back guarantee. If you're not seeing results or satisfied with your experience, contact our support team and we'll refund you in full. No questions asked. Your satisfaction is our priority.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Signals -->
+    <section class="section" id="trust">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Trust & Credibility</h2>
+                <p>Backed by science, quality, and integrity</p>
+            </div>
+            <div class="trust-signals">
+                <div class="trust-signal">
+                    <div class="trust-signal-icon">🔬</div>
+                    <h4>GMP Certified</h4>
+                    <p>Pharmaceutical-grade manufacturing standards</p>
+                </div>
+                <div class="trust-signal">
+                    <div class="trust-signal-icon">✓</div>
+                    <h4>Third-Party Tested</h4>
+                    <p>Independent verification of purity & potency</p>
+                </div>
+                <div class="trust-signal">
+                    <div class="trust-signal-icon">📋</div>
+                    <h4>FDA Compliant</h4>
+                    <p>Meets all regulatory requirements & standards</p>
+                </div>
+                <div class="trust-signal">
+                    <div class="trust-signal-icon">🏅</div>
+                    <h4>Inspire3 Backed</h4>
+                    <p>15+ years of digital wellness leadership</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section" id="cta">
+                <h2>Ready to Optimize Your Potential?</h2>
+                <p>Join thousands who've transformed their health with Resolve Peptides</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Return Policy</a>
+            </div>
+            <p>&copy; 2026 Resolve Peptides. Powered by Inspire3. All rights reserved.</p>
+            <p style="font-size: 0.85rem; margin-top: 1rem;">These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+        </div>
+    </footer>
+
+    <!-- FAQ Interactivity -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll behavior for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '#cta') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
